@@ -1,0 +1,4 @@
+.pie { background: var(--negro); color: var(--claro); overflow: clip; padding-top: clamp(48px, 6vw, 80px); }
+.datos { display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; font-size: 16px; padding-bottom: 36px; }
+.datos p { max-width: 56ch; }
+.marca { font-weight: 850; font-stretch: 125%; font-size: 29.4vw; line-height: .72; letter-spacing: -.045em; text-align: center; margin-bottom: -.03em; color: var(--vino); }

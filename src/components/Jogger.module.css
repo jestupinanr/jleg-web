@@ -1,0 +1,23 @@
+.seccion { background: var(--vino); color: var(--claro); overflow: clip; position: relative; }
+.rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .95fr); gap: clamp(20px, 3vw, 56px); height: 100vh; min-height: 640px; align-items: center; }
+.texto h2 { font-size: clamp(32px, 4vw, 56px); }
+.texto p { max-width: 36ch; margin-top: 22px; }
+.ventana { position: relative; height: 100%; overflow: clip; perspective: 1600px; }
+.figura { position: absolute; left: 50%; bottom: -3%; height: 158%; aspect-ratio: 410 / 1085; translate: -50% 0; transform-style: preserve-3d; }
+.cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cara img { object-fit: contain; }
+.atras { transform: rotateY(180deg); }
+.punto { position: absolute; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--claro); }
+.lineas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.lineas path { fill: none; stroke: var(--claro); stroke-width: 1.5; }
+.detalles { display: grid; gap: clamp(12px, 2vh, 22px); }
+.detalles li { display: grid; grid-template-columns: clamp(84px, 14.5vh, 132px) minmax(0, 1fr); gap: 18px; align-items: center; line-height: 1.3; font-weight: 550; }
+.detalles img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radio); }
+
+@media (max-width: 820px) {
+  .rejilla { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; padding-top: 72px; gap: 36px; }
+  .detalles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .detalles li { grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; font-weight: 400; font-size: 16px; }
+  .ventana { height: 480px; order: 3; }
+  .lineas, .punto { display: none; }
+}

@@ -1,0 +1,19 @@
+.seccion { background: var(--negro); color: var(--claro); overflow: clip; }
+.pista { display: grid; gap: 44px; padding: 90px var(--borde); }
+.texto p { max-width: 40ch; margin-top: 24px; }
+.foto > div { overflow: clip; border-radius: var(--radio); }
+.foto img { width: 100%; height: auto; }
+.foto figcaption { padding-top: 14px; font-size: 16px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.foto b { font-weight: 650; }
+
+/* En pantallas anchas con movimiento, la pista avanza en horizontal */
+@media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
+  .pista { display: flex; align-items: center; gap: clamp(40px, 6vw, 110px); width: max-content; height: 100vh; padding-block: 0; }
+  .texto { width: min(46vw, 660px); }
+  .foto > div { height: min(76vh, 860px); }
+  .foto img { height: 100%; width: auto; max-width: none; }
+}
+@media (min-width: 821px) and (prefers-reduced-motion: reduce) {
+  .pista { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: end; }
+  .texto { grid-column: 1 / -1; }
+}
